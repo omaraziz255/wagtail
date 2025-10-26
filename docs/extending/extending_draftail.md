@@ -64,6 +64,8 @@ These steps will always be the same for all Draftail plugins. The important part
 -   Give enough information to Draftail so it knows how to make a button for the feature, and how to render it (more on this later).
 -   Configure the conversion to use the right HTML element (as they are stored in the DB).
 
+When registering inline style controls, Draftail uses the Python helper class `InlineStyleFeature` to define toolbar behavior and rendering.
+
 For detailed configuration options, head over to the [Draftail documentation](https://www.draftail.org/docs/formatting-options) to see all of the details. Here are some parts worth highlighting about controls:
 
 -   The `type` is the only mandatory piece of information.
@@ -111,6 +113,7 @@ def register_help_text_feature(features):
         'to_database_format': {'block_map': {type_: {'element': 'div', 'props': {'class': 'help-text'}}}},
     })
 ```
+Block-level features are typically registered with `BlockFeature`, which configures how Draftail displays and handles the block in the editor
 
 Here are the main differences:
 
@@ -304,7 +307,7 @@ const Stock = (props) => {
 
 This is a straightforward React component. It does not use JSX since we do not want to have to use a build step for our JavaScript.
 
-Finally, we register the JS components of our plugin:
+Finally, we register the JS components of our plugin. On the JavaScript side, Draftail plugins are registered via `window.draftail.registerPlugin`, which wires your `source`, `decorator`, or `block` components into the editor.
 
 ```javascript
 // Register the plugin directly on script execution so the editor loads it when initializing.
